@@ -124,9 +124,9 @@ header .btn.pri{box-shadow:0 0 0 1px rgba(41,197,255,.35),0 8px 24px -10px rgba(
 .fc-brand .flt{animation-delay:-1s;animation-duration:8s}
 .fc-brand .fc{width:clamp(150px,17vw,210px)}
 .kits{position:relative;display:grid}
-.kit{grid-area:1/1;opacity:0;animation:kit 12s infinite;animation-delay:calc(var(--i) * 4s - .5s)}
+.kit{grid-area:1/1;opacity:0;animation:kit 16s infinite;animation-delay:calc(var(--i) * 4s - .5s)}
 .kit:first-child{opacity:1}
-@keyframes kit{0%{opacity:0;transform:translateY(6px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+@keyframes kit{0%{opacity:0;transform:translateY(6px)}4%,23%{opacity:1;transform:none}27%,100%{opacity:0}}
 .kit img{display:block;width:100%;height:auto;aspect-ratio:578/246;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .kit .sw i{width:auto;flex:1;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .kit .sw b{font-size:18px;margin-left:4px;text-shadow:0 0 1px rgba(255,255,255,.6)}
@@ -586,3 +586,8 @@ header .btn.pri{box-shadow:0 0 0 1px rgba(41,197,255,.35),0 8px 24px -10px rgba(
 @media(prefers-reduced-motion:reduce){.sc-hosp .ecg,.spark .ln{stroke-dashoffset:0;animation:none}.sc-hosp .hb,.doc.on,.dp-q .now{animation:none}.toast,.pa-note{opacity:1;animation:none}.slots .pick{animation:none;background:#28c840;color:#fff}}
 .sc-hosp .bgp:nth-of-type(1){object-position:50% 12%}
 @media(max-width:480px){.ap{grid-template-columns:minmax(0,1fr)}}
+
+/* featured client in gallery */
+.gal a.feat{grid-column:1/-1;aspect-ratio:12/5}
+.gal a.feat img{object-position:50% 55%}
+@media(max-width:820px){.gal a.feat{aspect-ratio:16/9}}
