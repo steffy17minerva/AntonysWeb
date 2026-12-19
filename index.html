@@ -130,15 +130,60 @@ footer a{color:#fff}
 .hero>:nth-child(2){animation-delay:.15s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}.btn:hover,.wa:hover{transform:none}}
 </style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* Decides before first paint: intro once per browser session, festive dates, reduced motion. */
+(function(d){var h=d.documentElement,c=' js',q=location.search;
+try{
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(/[?&]intro=1/.test(q)||(!rm&&!/[?&]intro=0/.test(q)&&!sessionStorage.getItem('aw-intro')))c+=' intro-on';
+  /* Festive campaign: Christmas & New Year 2027 (India time). Switches off automatically after FEST_END. */
+  var now=Date.now(),FEST_START=Date.parse('2026-12-01T00:00:00+05:30'),FEST_END=Date.parse('2027-01-06T00:00:00+05:30');
+  if(/[?&]festive=1/.test(q)||(now>=FEST_START&&now<FEST_END&&!/[?&]festive=0/.test(q)))c+=' festive';
+}catch(e){}
+h.className+=c;
+/* safety net: never leave the page locked if the intro script fails to load */
+setTimeout(function(){h.classList.remove('intro-on')},7000);
+})(document);
+</script>
 </head>
 <body>
+
+<div id="intro" role="presentation">
+  <canvas class="it-cv" id="itcv" aria-hidden="true"></canvas>
+  <div class="it-flare" aria-hidden="true"></div>
+  <div class="it-c">
+    <svg class="it-logo" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="itg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".55" stop-color="#f6c445"/><stop offset="1" stop-color="#d99a12"/></linearGradient></defs>
+      <circle class="rg2" cx="60" cy="60" r="57"/>
+      <circle class="rg" cx="60" cy="60" r="52"/>
+      <path class="am" d="M60 26 L86 90 H74 L68.5 76 H51.5 L46 90 H34 Z M55 66 H65 L60 52 Z"/>
+    </svg>
+    <div class="it-word"><b>ANTONY'S WEB</b><small>&amp; MARKETING</small></div>
+    <p class="it-l">WELCOME TO A DIFFERENT WORLD</p>
+    <div class="it-t"><p>YOUR VISION.</p><p>OUR CREATIVITY.</p><p>LIMITLESS POSSIBILITIES.</p></div>
+  </div>
+  <div class="it-ring" aria-hidden="true"></div>
+  <div class="it-bar" aria-hidden="true"></div>
+  <button type="button" class="it-skip" id="itskip">Skip intro</button>
+</div>
+
+<div class="fx-banner" id="fxb" role="region" aria-label="Festive offer">
+  <p><b>&#10022; Christmas &amp; New Year 2027 offer:</b> book a website before 5 January and get 3 festive social media creatives free.</p>
+  <a href="#contact" class="fx-cta" data-ind="the Christmas &amp; New Year 2027 offer">Claim offer</a>
+  <button type="button" class="fx-snow" id="fxsnow" aria-pressed="true">&#10052; Snow</button>
+  <button type="button" class="fx-x" id="fxx" aria-label="Close offer">&#10005;</button>
+</div>
 
 <header>
   <nav aria-label="Main">
     <a class="logo" href="#top"><i>A</i>Antony's Web &amp; Marketing</a>
     <ul>
       <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
       <li><a href="#work">Our work</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#packages">Packages</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -148,27 +193,47 @@ footer a{color:#fff}
 </header>
 
 <main id="top">
-<section class="band">
-  <div class="wrap hero">
-    <div>
-      <h1>Websites that look sharp and marketing that brings customers in.</h1>
-      <p class="lead">We design fast, mobile-first websites and grow your business with SEO, social media and paid ads — all from one team in Vedasandur, Dindigul.</p>
-      <div class="acts">
-        <a class="btn pri" href="#contact">Get a free proposal</a>
-        <a class="btn" href="https://wa.me/918940804630?text=Hi%20Antony%27s%20Web%20%26%20Marketing%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">Chat on WhatsApp</a>
+<section class="hx" id="hero" aria-labelledby="hxh">
+  <div class="hx-bg" aria-hidden="true"></div>
+  <div class="hx-grid" aria-hidden="true"></div>
+  <canvas class="hx-cv" id="hxcv" aria-hidden="true"></canvas>
+  <div class="hx-in">
+    <div class="hx-copy">
+      <p class="eyebrow fu d4">Web design · Branding · Digital marketing — Vedasandur, Dindigul</p>
+      <h1 class="hx-h" id="hxh"><span class="ln"><span>We Don't Just Build Websites.</span></span><span class="ln gl"><span>We Create Digital Experiences.</span></span></h1>
+      <p class="lead fu d1">Transforming ideas into powerful websites, unforgettable brands and meaningful digital experiences.</p>
+      <div class="acts fu d2">
+        <a class="btn glow" href="#work">Explore Our Creative World</a>
+        <a class="btn glass" href="#contact">Let's Build Something Amazing</a>
       </div>
-    </div>
-    <div class="panel">
-      <h3>What we do</h3>
-      <ul>
-        <li><span>1</span>Website design &amp; e-commerce</li>
-        <li><span>2</span>SEO &amp; Google Business Profile</li>
-        <li><span>3</span>Social media marketing</li>
-        <li><span>4</span>Google &amp; Meta ads</li>
-        <li><span>5</span>Branding &amp; logo design</li>
+      <ul class="hx-chips fu d3" aria-label="What we do">
+        <li><b>01</b>Website design &amp; e-commerce</li>
+        <li><b>02</b>SEO &amp; Google Business Profile</li>
+        <li><b>03</b>Social media marketing</li>
+        <li><b>04</b>Google &amp; Meta ads</li>
+        <li><b>05</b>Branding &amp; logo design</li>
       </ul>
     </div>
+    <div class="hx-stage" id="stage" aria-hidden="true">
+      <div class="stg-in">
+        <div class="rig">
+          <div class="orb"></div>
+          <div class="dp lap"><div class="flt"><div class="lap-3d">
+            <div class="lid"><div class="scr"><div class="slides"><img src="screens/ember-table-restaurant-lap.webp" alt="" width="800" height="500" decoding="async" style="--i:0"><img src="screens/linden-apparel-lap.webp" alt="" width="800" height="500" decoding="async" loading="lazy" style="--i:1"><img src="screens/brightvita-dental-lap.webp" alt="" width="800" height="500" decoding="async" loading="lazy" style="--i:2"><img src="screens/versea-skincare-lap.webp" alt="" width="800" height="500" decoding="async" loading="lazy" style="--i:3"><img src="screens/luma-interiors-lap.webp" alt="" width="800" height="500" decoding="async" loading="lazy" style="--i:4"><img src="screens/aurelia-jewelry-lap.webp" alt="" width="800" height="500" decoding="async" loading="lazy" style="--i:5"></div></div></div></div>
+            <div class="base"></div>
+          </div></div></div>
+          <div class="dp ph"><div class="flt"><div class="ph-3d"><div class="ph-body"><div class="ph-scr">
+            <div class="slides"><img src="screens/ember-table-restaurant-ph.webp" alt="" width="240" height="520" decoding="async" style="--i:0"><img src="screens/linden-apparel-ph.webp" alt="" width="240" height="520" decoding="async" loading="lazy" style="--i:1"><img src="screens/brightvita-dental-ph.webp" alt="" width="240" height="520" decoding="async" loading="lazy" style="--i:2"><img src="screens/versea-skincare-ph.webp" alt="" width="240" height="520" decoding="async" loading="lazy" style="--i:3"><img src="screens/luma-interiors-ph.webp" alt="" width="240" height="520" decoding="async" loading="lazy" style="--i:4"><img src="screens/aurelia-jewelry-ph.webp" alt="" width="240" height="520" decoding="async" loading="lazy" style="--i:5"></div>
+          </div></div></div></div></div>
+          <div class="dp fc-brand"><div class="flt fc"><small>Brand kit</small><div class="kits"><div class="kit" style="--i:0"><img src="screens/linden-apparel-logo.webp" alt="" width="578" height="246" decoding="async"><div class="sw"><i style="--c:#3b5233"></i><i style="--c:#6a7360"></i><i style="--c:#d2d7c8"></i><i style="--c:#f4f2ec"></i><b class="kf-sans">Aa</b></div></div><div class="kit" style="--i:1"><img src="screens/versea-skincare-logo.webp" alt="" width="578" height="246" decoding="async"><div class="sw"><i style="--c:#1f1d1a"></i><i style="--c:#606e53"></i><i style="--c:#cfbda8"></i><i style="--c:#f3ece2"></i><b class="kf-serif">Aa</b></div></div><div class="kit" style="--i:2"><img src="screens/aurelia-jewelry-logo.webp" alt="" width="578" height="246" decoding="async"><div class="sw"><i style="--c:#a7782f"></i><i style="--c:#caa674"></i><i style="--c:#e1cdb8"></i><i style="--c:#2e2723"></i><b class="kf-serif">Aa</b></div></div></div></div></div>
+          <div class="dp fc-seo"><div class="flt fc"><small>Search</small><div class="q"><span>web design dindigul</span></div><div class="res"><i></i><i></i><i></i></div></div></div>
+          <div class="dp fc-post"><div class="flt fc"><small>Creative</small><div class="post">GRAND OPENING<em>THIS SUNDAY</em></div><div class="likes"><span>Reel · Post</span><b>&#9829;</b></div></div></div>
+          <div class="dp fc-chart"><div class="flt fc"><small>Enquiries</small><div class="bars"><i style="--h:40%;--n:0"></i><i style="--h:55%;--n:1"></i><i style="--h:48%;--n:2"></i><i style="--h:70%;--n:3"></i><i style="--h:82%;--n:4"></i><i style="--h:100%;--n:5"></i></div></div></div>
+        </div>
+      </div>
+    </div>
   </div>
+  <a class="cue" href="#services" aria-label="Scroll to services"><i></i>Scroll</a>
 </section>
 
 <section class="band alt" id="services">
@@ -202,6 +267,148 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="band" id="industries">
+  <div class="wrap">
+    <h2>Industries we bring to life</h2>
+    <p class="lead">Every business has its own mood. We design a visual world that fits yours — here's a taste.</p>
+    <div class="ind-grid">
+
+      <article class="ind" data-tilt>
+        <div class="sc sc-play" aria-hidden="true">
+          <span class="sc-lbl">Play schools</span>
+          <img class="bgp" src="industries/play-school-1.webp" alt="Play school corner with small yellow chairs and paper flowers" loading="lazy" decoding="async" width="900" height="560"><img class="bgp" src="industries/play-school-2.webp" alt="Bright play school classroom with large windows" loading="lazy" decoding="async" width="900" height="560"><img class="bgp" src="industries/play-school-3.webp" alt="Preschool classroom with alphabet border and play kitchen" loading="lazy" decoding="async" width="900" height="560"><img class="bgp" src="industries/play-school-4.webp" alt="Nature-themed kindergarten classroom with a tree wall" loading="lazy" decoding="async" width="900" height="560">
+          <div class="cl c1"></div><div class="cl c2"></div>
+          <div class="bl" style="left:62%;--c:#ff5d8f;--dl:0s"></div><div class="bl" style="left:74%;--c:#ffb347;--dl:-2s"></div><div class="bl" style="left:86%;--c:#6bb8ff;--dl:-4s"></div>
+          <div class="blk" style="left:6%;--c:#ff5d5d;--dl:0s">A</div><div class="blk" style="left:19%;--c:#3fb27f;--dl:.25s">B</div><div class="blk" style="left:32%;--c:#2342d8;--dl:.5s">C</div>
+        </div>
+        <div class="ind-b"><h3>Play schools</h3><p>Cheerful, parent-friendly websites that show off your classrooms, safety and daily fun — with easy admission enquiries.</p>
+          <ul class="tags"><li>Admission enquiry forms</li><li>Photo galleries</li><li>Google Maps &amp; reviews</li></ul>
+          <a href="#contact" data-ind="a play school">Plan my play school website</a></div>
+      </article>
+
+      <article class="ind" data-tilt>
+        <div class="sc sc-school" aria-hidden="true">
+          <span class="sc-lbl">Schools</span>
+          <img class="bgp" src="industries/school.webp" alt="Teacher with uniformed students in a classroom" loading="lazy" decoding="async" width="900" height="560">
+          <svg class="cap" style="left:8%;top:22%;--dl:0s" viewBox="0 0 64 44"><path d="M32 2 62 14 32 26 2 14Z" fill="#0d0d1a" stroke="#f6c445" stroke-width="1.5"/><path d="M14 19v12c0 5 36 5 36 0V19L32 26Z" fill="#1a1a2e"/><path d="M58 15v16" stroke="#f6c445" stroke-width="2"/><circle cx="58" cy="33" r="3" fill="#f6c445"/></svg>
+          <div class="poster"><small>NOW ENROLLING</small>ADMISSIONS OPEN<br>2027–28<br><em>Apply now</em></div>
+        </div>
+        <div class="ind-b"><h3>Schools</h3><p>Admission campaigns, results pages and notice boards that keep parents informed and seats filled.</p>
+          <ul class="tags"><li>Admission campaigns</li><li>Events &amp; circulars</li><li>Social media creatives</li></ul>
+          <a href="#contact" data-ind="a school">Plan my school website</a></div>
+      </article>
+
+      <article class="ind" data-tilt>
+        <div class="sc sc-col" aria-hidden="true">
+          <span class="sc-lbl">Colleges</span>
+          <img class="bgp" src="industries/college.webp" alt="College students talking in a lecture hall" loading="lazy" decoding="async" width="900" height="560">
+          <svg class="circ" viewBox="0 0 320 200" preserveAspectRatio="none"><path d="M0 170 H90 L110 150 H200 L220 170 H320"/><path d="M0 190 H60 L80 178 H180 L200 190 H320"/><path d="M320 30 H250 L230 50 H140"/></svg>
+          <span class="chip" style="right:6%;top:14%;--dl:0s">Admissions 2027</span><span class="chip" style="left:6%;bottom:16%;--dl:-2s">Placements</span><span class="chip" style="right:10%;bottom:22%;--dl:-4s">Campus life</span>
+        </div>
+        <div class="ind-b"><h3>Colleges</h3><p>Modern, tech-forward websites and student-focused campaigns for courses, placements and campus life.</p>
+          <ul class="tags"><li>Course pages</li><li>Lead-generation ads</li><li>Instagram &amp; YouTube reels</li></ul>
+          <a href="#contact" data-ind="a college">Plan my college website</a></div>
+      </article>
+
+      <article class="ind" data-tilt>
+        <div class="sc sc-corp" aria-hidden="true">
+          <span class="sc-lbl">Corporate</span>
+          <img class="bgp" src="industries/corporate.webp" alt="Team working late in a glass-walled modern office" loading="lazy" decoding="async" width="900" height="560">
+          <div class="beam"></div>
+          <div class="ring" style="--s:62%;--t:22s"></div><div class="ring dash" style="--s:44%;--t:16s;animation-direction:reverse"></div>
+          <div class="gline"></div>
+        </div>
+        <div class="ind-b"><h3>Corporate businesses</h3><p>Sophisticated brand sites with premium motion, clear services and the credibility that wins B2B deals.</p>
+          <ul class="tags"><li>Brand identity</li><li>Company profiles</li><li>LinkedIn marketing</li></ul>
+          <a href="#contact" data-ind="a corporate business">Plan my corporate website</a></div>
+      </article>
+
+      <article class="ind" data-tilt>
+        <div class="sc sc-ret" aria-hidden="true">
+          <div class="mq"><span>MEGA SALE ✦ NEW ARRIVALS ✦ UP TO 50% OFF ✦ FESTIVE DEALS ✦ MEGA SALE ✦ NEW ARRIVALS ✦ UP TO 50% OFF ✦ FESTIVE DEALS ✦&nbsp;</span></div>
+          <span class="sc-lbl">Retail</span>
+          <img class="bgp" src="industries/retail.webp" alt="Clothing store interior with racks, shelves and pendant lights" loading="lazy" decoding="async" width="900" height="560">
+          <div class="tag" style="left:9%;top:44%;--dl:0s">New in <b>₹1,299</b></div><div class="tag" style="left:58%;top:64%;--dl:-1.5s">Bestseller <b>₹899</b></div>
+          <div class="burst"><span>SALE<br>50%</span></div>
+        </div>
+        <div class="ind-b"><h3>Retail businesses</h3><p>Product showcases, offer banners and online stores that turn window-shoppers into buyers.</p>
+          <ul class="tags"><li>E-commerce stores</li><li>Offer banners</li><li>Google &amp; Meta ads</li></ul>
+          <a href="#contact" data-ind="a retail business">Plan my store</a></div>
+      </article>
+
+      <article class="ind" data-tilt>
+        <div class="sc sc-food" aria-hidden="true">
+          <span class="sc-lbl">Restaurants</span>
+          <img class="bgp" src="industries/food-dosa.webp" alt="Golden masala dosa with chutney and sambar" loading="lazy" decoding="async" width="900" height="560"><img class="bgp" src="industries/food-pan.webp" alt="" loading="lazy" decoding="async" width="900" height="560"><img class="bgp" src="work/ember-table-restaurant.webp" alt="" loading="lazy" decoding="async" width="724" height="724">
+          <i class="steam" style="left:62%;--dl:0s"></i><i class="steam" style="left:68%;--dl:-1.3s"></i><i class="steam" style="left:74%;--dl:-2.6s"></i>
+          <p class="taste"><small>FROM OUR KITCHEN</small>Taste the story.</p>
+        </div>
+        <div class="ind-b"><h3>Restaurants</h3><p>Mouth-watering, photo-led websites with menus, table reservations and delivery links.</p>
+          <ul class="tags"><li>Digital menus</li><li>Table reservations</li><li>Google Business Profile</li></ul>
+          <a href="#contact" data-ind="a restaurant">Plan my restaurant website</a></div>
+      </article>
+
+    </div>
+
+    <div class="portals">
+      <div class="pt-head">
+        <h3>Smart portals for schools &amp; colleges</h3>
+        <p>Teacher and student logins, results, homework and a 24/7 AI admissions assistant — designed and built by us, in your branding.</p>
+      </div>
+      <div class="pt-grid">
+
+        <figure class="pt" data-tilt>
+          <div class="win" aria-hidden="true">
+            <div class="win-bar"><i></i><i></i><i></i><span>portal.yourschool.in/teacher</span></div>
+            <div class="win-body tl">
+              <div class="tl-pic"><img src="industries/school.webp" alt="" loading="lazy" width="900" height="560"><span>Good morning, teachers ☀</span></div>
+              <div class="tl-form">
+                <b class="crest">✦</b>
+                <strong>Teacher Portal</strong>
+                <small>Sign in to manage classes</small>
+                <label>Staff ID<span class="fld"><em class="typ t1">TCH-2047</em></span></label>
+                <label>Password<span class="fld"><em class="typ t2">••••••••</em></span></label>
+                <span class="go">Sign in</span>
+                <small class="lk">Attendance · Marks · Homework</small>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Teacher login</b>Attendance, marks entry, homework and circulars in one place.</figcaption>
+        </figure>
+
+        <figure class="pt" data-tilt>
+          <div class="phn" aria-hidden="true"><div class="phn-scr sl">
+            <div class="sl-top"><b class="crest">✦</b><strong>Student Portal</strong><small>Class XI · Science</small></div>
+            <label>Roll number<span class="fld"><em class="typ t1">11A-032</em></span></label>
+            <label>Date of birth<span class="fld"><em class="typ t2">14 / 06 / 2010</em></span></label>
+            <span class="go">Login</span>
+            <div class="sl-card"><i>📚</i><span><b>Homework</b>Maths – due tomorrow</span></div>
+            <div class="sl-card"><i>🏆</i><span><b>Results</b>Term 1 published</span></div>
+          </div></div>
+          <figcaption><b>Student login</b>Results, homework, timetable and fee status on any phone.</figcaption>
+        </figure>
+
+        <figure class="pt" data-tilt>
+          <div class="chat" aria-hidden="true">
+            <div class="chat-top"><span class="bot">AI</span><span><b>Admissions Assistant</b><small><i></i>Online 24/7</small></span></div>
+            <div class="chat-body">
+              <p class="m u m1">When do admissions open for 2027–28?</p>
+              <p class="m b m2"><span class="dots"><i></i><i></i><i></i></span><span class="txt">Admissions open in January 2027. Shall I book a campus visit for you? 🎓</span></p>
+              <p class="m u m3">Yes, Saturday please!</p>
+              <p class="m b m4">Done ✅ We'll send the details on WhatsApp.</p>
+            </div>
+            <div class="chat-chips"><span>Fees</span><span>Transport</span><span>Book visit</span></div>
+            <div class="chat-in"><span>Ask anything…</span><b>➤</b></div>
+          </div>
+          <figcaption><b>AI chatbot</b>Answers parents' questions instantly and captures admission enquiries.</figcaption>
+        </figure>
+
+      </div>
+      <p class="note">Showcase designs: logins and chatbots are built per project and connected to your school's systems.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="work">
   <div class="wrap">
     <h2>Our work</h2>
@@ -225,6 +432,29 @@ footer a{color:#fff}
   <figure><img id="lbi" alt=""><figcaption><b id="lbt"></b><p id="lbd"></p></figcaption></figure>
 </div>
 
+<section class="band alt" id="reviews">
+  <div class="wrap">
+    <h2>What our clients say</h2>
+    <p class="lead">Real words from the businesses we work with.</p>
+    <div class="rv-grid">
+      <!-- ADD A REVIEW: copy this block, remove the comment marks, and fill in a real client review.
+      <figure class="rcard" data-tilt>
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>What the client said, in their own words.</blockquote>
+        <figcaption><b>Client name</b>Business name, Town</figcaption>
+      </figure>
+      -->
+    </div>
+    <div class="rv-cta">
+      <div><b>Worked with us?</b> We'd love to hear how it went — your review helps other local businesses choose with confidence.</div>
+      <div class="acts">
+        <a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=Antony%27s+Web+%26+Marketing+Vedasandur" target="_blank" rel="noopener">Review us on Google</a>
+        <a class="btn" href="https://wa.me/918940804630?text=Hi%2C%20here%27s%20my%20feedback%20about%20working%20with%20Antony%27s%20Web%20%26%20Marketing%3A%20" target="_blank" rel="noopener">Send feedback on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="process">
   <div class="wrap">
     <h2>How we work</h2>
@@ -244,23 +474,24 @@ footer a{color:#fff}
     <div class="pk">
       <div class="plan">
         <h3>Starter</h3>
-        <div class="price">₹14,999 <small>one-time</small></div>
+        <div class="price">₹9,999 <small>one-time</small></div>
         <ul><li>5-page responsive website</li><li>Basic on-page SEO</li><li>Contact form &amp; Google Maps</li><li>Google Business Profile setup</li><li>1 month free support</li></ul>
         <a class="btn pri" href="#contact">Choose Starter</a>
       </div>
       <div class="plan hot">
         <h3>Growth · most popular</h3>
-        <div class="price">₹24,999 <small>per month</small></div>
+        <div class="price">₹19,999 <small>per month</small></div>
         <ul><li>Everything in Starter</li><li>Monthly SEO &amp; blog posts</li><li>Social media: 12 posts a month</li><li>Google or Meta ads management</li><li>Monthly performance report</li></ul>
         <a class="btn" href="#contact">Choose Growth</a>
       </div>
       <div class="plan">
         <h3>Premium</h3>
-        <div class="price">₹49,999 <small>per month</small></div>
+        <div class="price">₹39,999 <small>per month</small></div>
         <ul><li>Custom website or e-commerce store</li><li>Full SEO &amp; content strategy</li><li>Social media: 20 posts + reels</li><li>Google &amp; Meta ads management</li><li>Dedicated account manager</li></ul>
         <a class="btn pri" href="#contact">Choose Premium</a>
       </div>
     </div>
+    <p class="fx-only fx-note"><b>&#127873; Festive offer:</b> book any package before 5 January 2027 and get 3 festive social media creatives free.</p>
     <p class="note">Sample prices — replace with your own rates.</p>
   </div>
 </section>
@@ -354,5 +585,8 @@ footer a{color:#fff}
   });
 }
 </script>
+<script src="assets/intro.js" defer></script>
+<script src="assets/fx.js" defer></script>
+<script src="assets/chat.js" defer></script>
 </body>
 </html>
